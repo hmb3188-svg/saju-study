@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14181F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="사주첫걸음">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>사주명리학 첫걸음</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+
+    --wood: #15803D;
+    --wood-bg: #DCFCE7;
+    --fire: #B91C1C;
+    --fire-bg: #FEE2E2;
+    --earth: #A16207;
+    --earth-bg: #FEF3C7;
+    --metal: #475569;
+    --metal-bg: #E2E8F0;
+    --water: #1D4ED8;
+    --water-bg: #DBEAFE;
+
+    --good: #15803D;
+    --warn: #B45309;
+    --bad: #B91C1C;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+
+      --wood: #4ADE80;
+      --wood-bg: rgb(74 222 128 / .15);
+      --fire: #F87171;
+      --fire-bg: rgb(248 113 113 / .15);
+      --earth: #FBBF24;
+      --earth-bg: rgb(251 191 36 / .15);
+      --metal: #CBD5E1;
+      --metal-bg: rgb(203 213 225 / .15);
+      --water: #60A5FA;
+      --water-bg: rgb(96 165 250 / .15);
+
+      --good: #4ADE80;
+      --warn: #FBBF24;
+      --bad: #F87171;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1E1B4B 0%, #14181F 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgb(255 255 255 / .76);
+    margin: 0;
+  }
+  .hero-pic {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+  }
+  .progress-row {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .2);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 999px;
+    transition: width 200ms ease-out;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 12px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--quiet);
+    margin: 0 0 14px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .el-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .el-wood { background: var(--wood-bg); color: var(--wood); }
+  .el-fire { background: var(--fire-bg); color: var(--fire); }
+  .el-earth { background: var(--earth-bg); color: var(--earth); }
+  .el-metal { background: var(--metal-bg); color: var(--metal); }
+  .el-water { background: var(--water-bg); color: var(--water); }
+
+  /* Step cards */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-row {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .step-row:active { transform: scale(.99); }
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .step-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .step-sub {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .step-more {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    display: none;
+  }
+  .step-row.open .step-more { display: block; }
+
+  /* Interactive 5-Elements SVG + buttons */
+  .oheng-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .oheng-svg {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+  }
+  .oheng-node {
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .oheng-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 4px;
+  }
+  .oheng-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .oheng-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 4px;
+    min-height: 62px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-family: inherit;
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .oheng-btn:active { transform: scale(.97); }
+  .oheng-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .oheng-hanja {
+    font-family: Hahmlet, serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .oheng-ko {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .detail-box {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .detail-box h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .detail-box p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .detail-box p:last-child { margin-bottom: 0; }
+
+  /* Checklist Row */
+  .lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lesson-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    min-height: 44px;
+    transition: transform 120ms ease-out;
+  }
+  .lesson-item:active { transform: scale(.99); }
+  .chk {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--quiet);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: background 150ms ease-out, border-color 150ms ease-out;
+  }
+  .chk.done {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+  }
+  .lesson-body { flex: 1; min-width: 0; }
+  .lesson-head {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .lesson-txt {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+
+  /* Grid for Stems & Branches */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .char-tile {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 6px;
+    min-height: 76px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-family: inherit;
+    position: relative;
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .char-tile:active { transform: scale(.97); }
+  .char-tile.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .char-tile .hanja {
+    font-family: Hahmlet, serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .char-tile .ko {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .char-tile .sub {
+    font-size: 11px;
+    color: var(--quiet);
+  }
+  .char-tile.active .sub {
+    color: var(--on-key);
+    opacity: .75;
+  }
+  .dot-done {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--good);
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-secondary {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .btn-secondary:active { transform: scale(.97); }
+
+  /* Ten Gods List */
+  .god-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .god-row {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .god-row:active { transform: scale(.99); }
+  .god-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .god-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .god-group {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .god-brief {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .god-more {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    display: none;
+  }
+  .god-row.open .god-more { display: block; }
+
+  /* Manseryeok Calculator */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-bottom: 5px;
+  }
+  .input-ctrl {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 12px;
+  }
+  .input-ctrl:focus {
+    outline: 2px solid var(--key);
+    outline-offset: 0;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .pillar-col {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .pillar-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pillar-sub {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: -4px;
+  }
+  .pillar-cell {
+    width: 100%;
+    border-radius: 10px;
+    padding: 8px 4px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .pillar-cell:active { transform: scale(.97); }
+  .pillar-hanja {
+    font-family: Hahmlet, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .pillar-ko {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .pillar-ten {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: .85;
+  }
+
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .bar-name { width: 52px; }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    overflow: hidden;
+  }
+  .bar-val {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 200ms ease-out;
+  }
+  .bar-cnt {
+    width: 34px;
+    text-align: right;
+    color: var(--quiet);
+  }
+
+  /* Quiz */
+  .quiz-q {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-opt {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 14px;
+    min-height: 44px;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .quiz-opt:active { transform: scale(.98); }
+  .quiz-opt.correct {
+    background: var(--wood-bg);
+    color: var(--wood);
+  }
+  .quiz-opt.wrong {
+    background: var(--fire-bg);
+    color: var(--fire);
+  }
+
+  .prompt-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 120ms ease-out;
+  }
+  .prompt-link:active { transform: scale(.98); }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">사주명리학 첫걸음</h1>
+        <p class="hero-sub">사주는 미신이 아니라, 태어난 계절과 기질의 지도예요</p>
+      </div>
+      <img class="hero-pic" src="icon-192.png" alt="">
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 27 완료</div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="basics">1. 기초·오행</button>
+    <button class="tab-btn" data-tab="stems">2. 천간·지지</button>
+    <button class="tab-btn" data-tab="tengods">3. 십성·운의 흐름</button>
+    <button class="tab-btn" data-tab="manseryeok">4. 만세력 실습</button>
+    <button class="tab-btn" data-tab="quiz">5. 퀴즈</button>
+    <button class="tab-btn" data-tab="glossary">용어 사전</button>
+  </nav>
+
+  <!-- TAB 1: BASICS & 5 ELEMENTS -->
+  <section id="tab-basics" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">사주 읽는 4단계 순서 (이것만 알면 끝!)</h2>
+      <p class="card-desc">사주표를 처음 볼 때 어디부터 봐야 할지 막막하죠. 아래 4단계 순서대로만 읽으면 누구 사주든 큰 그림이 바로 잡힙니다. 각 단계를 눌러 보세요.</p>
+      <div class="step-list" id="readingSteps"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">오행(五行) 상생·상극 한눈에 보기</h2>
+      <p class="card-desc">바깥쪽 화살표는 서로 살리는 <strong>상생</strong>, 안쪽 별 모양은 서로 다듬어 균형을 잡는 <strong>상극</strong>입니다. 글자를 눌러 자세한 뜻과 생활 속 비유를 확인하세요.</p>
+      <div class="oheng-diagram">
+        <svg class="oheng-svg" viewBox="0 0 300 280" aria-label="오행 상생상극 다이어그램">
+          <defs>
+            <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.55"/>
+            </marker>
+            <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.3"/>
+            </marker>
+          </defs>
+          <!-- 상생 (Outer pentagon: 목->화->토->금->수->목) -->
+          <!-- Nodes: 화(150,36), 토(252,110), 금(214,228), 수(86,228), 목(48,110) -->
+          <path d="M 68 92 Q 100 50 128 42" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" marker-end="url(#arr-s)"/>
+          <path d="M 172 42 Q 212 56 236 90" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" marker-end="url(#arr-s)"/>
+          <path d="M 248 134 Q 244 180 226 206" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" marker-end="url(#arr-s)"/>
+          <path d="M 188 232 Q 150 242 112 232" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" marker-end="url(#arr-s)"/>
+          <path d="M 74 206 Q 56 176 52 134" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" marker-end="url(#arr-s)"/>
+
+          <!-- 상극 (Inner star: 목->토, 토->수, 수->화, 화->금, 금->목) -->
+          <line x1="74" y1="110" x2="224" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3" marker-end="url(#arr-k)"/>
+          <line x1="232" y1="126" x2="108" y2="214" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3" marker-end="url(#arr-k)"/>
+          <line x1="94" y1="204" x2="142" y2="62" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3" marker-end="url(#arr-k)"/>
+          <line x1="158" y1="62" x2="206" y2="204" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3" marker-end="url(#arr-k)"/>
+          <line x1="192" y1="214" x2="68" y2="126" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.3" marker-end="url(#arr-k)"/>
+
+          <!-- Clickable Nodes -->
+          <g class="oheng-node" data-idx="1" transform="translate(150,36)">
+            <circle r="24" fill="var(--fire-bg)" stroke="var(--fire)" stroke-width="2"/>
+            <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fire)">화(火)</text>
+          </g>
+          <g class="oheng-node" data-idx="2" transform="translate(252,110)">
+            <circle r="24" fill="var(--earth-bg)" stroke="var(--earth)" stroke-width="2"/>
+            <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--earth)">토(土)</text>
+          </g>
+          <g class="oheng-node" data-idx="3" transform="translate(214,228)">
+            <circle r="24" fill="var(--metal-bg)" stroke="var(--metal)" stroke-width="2"/>
+            <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--metal)">금(金)</text>
+          </g>
+          <g class="oheng-node" data-idx="4" transform="translate(86,228)">
+            <circle r="24" fill="var(--water-bg)" stroke="var(--water)" stroke-width="2"/>
+            <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--water)">수(水)</text>
+          </g>
+          <g class="oheng-node" data-idx="0" transform="translate(48,110)">
+            <circle r="24" fill="var(--wood-bg)" stroke="var(--wood)" stroke-width="2"/>
+            <text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--wood)">목(木)</text>
+          </g>
+        </svg>
+        <div class="oheng-legend">
+          <span>── 상생 (도와줌)</span>
+          <span>┈ ┈ 상극 (다듬어 줌)</span>
+        </div>
+      </div>
+
+      <div class="oheng-grid" id="ohengGrid"></div>
+      <div class="detail-box" id="ohengDetail"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">입문 필수 체크 (5가지)</h2>
+      <p class="card-desc">읽고 이해한 항목을 눌러 체크해 보세요. 상단 학습 진행률에 반영됩니다.</p>
+      <div class="lesson-list" id="basicsLessons"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STEMS & BRANCHES -->
+  <section id="tab-stems" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">천간(天干) 10자 — 마음과 생각의 기질</h2>
+      <p class="card-desc">사주 윗줄 4글자입니다. "내가 어떤 사람인가", "무엇을 추구하는가"를 보여 줍니다. 글자를 눌러 비유와 일하는 스타일을 읽어 보세요.</p>
+      <div class="char-grid" id="stemGrid"></div>
+      <div class="detail-box" id="stemDetail"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">지지(地支) 12자 — 현실 환경과 계절</h2>
+      <p class="card-desc">사주 아랫줄 4글자입니다. 12띠 동물과 계절을 뜻하며, 아랫글자 안에는 또 다른 천간인 <strong>지장간(숨은 기운)</strong>이 들어 있습니다.</p>
+      <div class="char-grid" id="branchGrid"></div>
+      <div class="detail-box" id="branchDetail"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">합(合)과 충(沖) — 글자끼리 만날 때</h2>
+      <p class="card-desc">합은 "손잡고 뭉치는 것(안정·결합)", 충은 "정면으로 부딪치는 것(이동·변화·새출발)"입니다. 충이 꼭 나쁜 것은 아니며, 정체된 상황을 깨는 계기가 되기도 합니다.</p>
+      <div class="detail-box">
+        <h4>천간합 (서로 끌려 짝을 이룸)</h4>
+        <p>갑기합(토) · 을경합(금) · 병신합(수) · 정임합(목) · 무계합(화)</p>
+        <h4>지지 충 (정면 충돌 → 이사·이직·변동)</h4>
+        <p>자오충(물↔불) · 축미충 · 인신충(봄↔가을) · 묘유충 · 진술충 · 사해충</p>
+        <h4>지지 삼합 (세 글자가 모여 거대한 팀을 이룸)</h4>
+        <p>인오술(화국) · 사유축(금국) · 신자진(수국) · 해묘미(목국)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TEN GODS, YONGSIN & FORTUNE FLOW -->
+  <section id="tab-tengods" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">십성(十星) — 10가지 역할 놀이</h2>
+      <p class="card-desc">나(일간)를 기준으로 나머지 7글자가 내 인생에서 어떤 역할을 맡고 있는지 나타냅니다. 항목을 누르면 <strong>일상 비유 + 많을 때/없을 때</strong> 풀이가 열립니다.</p>
+      <div class="pill-row" id="godFilters">
+        <button class="chip active" data-group="all">전체</button>
+        <button class="chip" data-group="비겁">비겁(나)</button>
+        <button class="chip" data-group="식상">식상(표현)</button>
+        <button class="chip" data-group="재성">재성(재물)</button>
+        <button class="chip" data-group="관성">관성(명예)</button>
+        <button class="chip" data-group="인성">인성(학문)</button>
+      </div>
+      <div class="god-list" id="godList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">신강·신약과 용신(用神), 그리고 대운·세운</h2>
+      <div class="detail-box">
+        <h4>1. 신강(身强) vs 신약(身弱)</h4>
+        <p>사주 8글자 중 내 편(비겁·인성)이 많으면 <strong>신강</strong>, 내가 힘을 쓰고 다뤄야 할 대상(식상·재성·관성)이 많으면 <strong>신약</strong>입니다. 신강하면 추진력이 좋고, 신약하면 협조·유연함이 뛰어납니다.</p>
+        <h4>2. 용신(用神) — 사주의 맞춤 처방약</h4>
+        <p>사주에 너무 많은 기운은 덜어 내고, 부족한 기운은 채워 주어 균형(중화)을 맞춰 주는 가장 고마운 오행이 용신입니다.</p>
+        <h4>3. 대운(10년 운)과 세운(1년 운)</h4>
+        <p>태어난 사주팔자가 <strong>'자동차'</strong>라면, 10년마다 바뀌는 대운은 <strong>'고속도로·비포장도로 같은 환경'</strong>이고, 매년 바뀌는 세운(올해 2026년 병오년, 내년 2027년 정미년)은 <strong>'그날그날의 날씨'</strong>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MANSERYEOK CALCULATOR -->
+  <section id="tab-manseryeok" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">만세력 원국 실습</h2>
+      <p class="card-desc">양력 생일을 넣으면 8글자와 십성, 오행 균형, 쉬운 핵심 풀이가 바로 나옵니다. 각 글자를 눌러 세부 뜻을 확인해 보세요.</p>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="birthDate">양력 생년월일</label>
+          <input class="input-ctrl" type="date" id="birthDate" min="1920-01-01" max="2040-12-31">
+        </div>
+        <div>
+          <label class="field-label" for="birthTime">태어난 시간 (시진)</label>
+          <select class="input-ctrl" id="birthTime">
+            <option value="-1">시간 모름 (삼주로 보기)</option>
+            <option value="0">자시 (23:30 ~ 01:29)</option>
+            <option value="1">축시 (01:30 ~ 03:29)</option>
+            <option value="2">인시 (03:30 ~ 05:29)</option>
+            <option value="3">묘시 (05:30 ~ 07:29)</option>
+            <option value="4">진시 (07:30 ~ 09:29)</option>
+            <option value="5">사시 (09:30 ~ 11:29)</option>
+            <option value="6">오시 (11:30 ~ 13:29)</option>
+            <option value="7">미시 (13:30 ~ 15:29)</option>
+            <option value="8">신시 (15:30 ~ 17:29)</option>
+            <option value="9">유시 (17:30 ~ 19:29)</option>
+            <option value="10">술시 (19:30 ~ 21:29)</option>
+            <option value="11">해시 (21:30 ~ 23:29)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pillars" id="pillarGrid"></div>
+      <div class="detail-box hidden" id="pillarTapInfo" style="margin-bottom: 12px;"></div>
+
+      <h3 style="font-size:14px; font-weight:700; margin:14px 0 6px;">오행 분포</h3>
+      <div class="bar-list" id="ohengBars"></div>
+
+      <div class="detail-box" id="sajuSummary"></div>
+
+      <button class="prompt-link" id="copySajuBtn" type="button">이 사주 원국 요약 복사하기</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: QUIZ -->
+  <section id="tab-quiz" class="tab-panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px; font-weight:700; color:var(--quiet);" id="quizCounter">문제 1 / 12</span>
+        <span style="font-size:13px; font-weight:700;" id="quizScoreText">맞힌 개수 0</span>
+      </div>
+      <h2 class="quiz-q" id="quizQuestion"></h2>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="detail-box hidden" id="quizExplain" style="margin-top:12px;"></div>
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="btn-primary hidden" id="quizNextBtn">다음 문제</button>
+        <button class="btn-secondary hidden" id="quizRestartBtn">처음부터 다시</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: GLOSSARY -->
+  <section id="tab-glossary" class="tab-panel hidden">
+    <div class="card">
+      <h2 class="card-title">헷갈리는 명리학 용어 사전</h2>
+      <p class="card-desc">공부하다가 낯선 한자어가 나오면 여기서 바로 검색해 보세요.</p>
+      <input class="input-ctrl" type="search" id="glossarySearch" placeholder="예: 일간, 지장간, 용신, 대운..." style="margin-bottom:12px;">
+      <div class="god-list" id="glossaryList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const READING_STEPS = [
+  {
+    step: '1단계 · 일간(나) 먼저 찾기',
+    badge: '가장 중요',
+    sub: '태어난 날의 윗글자가 곧 "나"입니다.',
+    more: '예를 들어 일간이 계수(癸水)라면 촉촉한 단비·샘물 같은 사람(맑은 직관·지혜·유연함), 갑목(甲木)이라면 쭉 뻗는 큰 나무(리더십·자존심)로 봅니다. 내 기질의 출발점이에요.'
+  },
+  {
+    step: '2단계 · 월지(태어난 계절) 보기',
+    badge: '조후·환경',
+    sub: '태어난 달의 아랫글자가 내가 자란 계절과 무대입니다.',
+    more: '똑같은 나무(목)라도 봄에 태어난 나무는 쑥쑥 자라기 쉽고, 한겨울에 태어난 나무는 따뜻한 불(화)이 절실합니다. 그래서 사주에서는 월지가 전체 분위기의 절반을 차지합니다.'
+  },
+  {
+    step: '3단계 · 오행 균형(많은 것 vs 없는 것)',
+    badge: '장점·보완',
+    sub: '목·화·토·금·수 중 쏠린 기운과 비어 있는 기운을 봅니다.',
+    more: '많으면 그 분야 재능이 강하지만 과유불급이 되기 쉽고, 0개인 오행은 인생에서 의식적으로 챙기거나 배우자·직업·습관으로 보완하면 큰 힘이 됩니다.'
+  },
+  {
+    step: '4단계 · 십성으로 직업·인간관계 읽기',
+    badge: '사회적 쓰임',
+    sub: '내 편(비겁·인성) vs 내가 쓰임새를 내는 쪽(식상·재성·관성)을 봅니다.',
+    more: '인성·관성이 강하면 공직·대기업·전문자격증이 잘 맞고, 식상·재성이 강하면 사업·창작·유통·프리랜서 쪽에서 에너지를 크게 발휘합니다.'
+  }
+];
+
+const OHENG = [
+  { key: 'wood', ko: '목', hanja: '木', cls: 'el-wood', color: 'var(--wood)', season: '봄 · 아침', dir: '동쪽', body: '간·담 · 눈·신경', job: '교육, 기획, 건축·설계, IT 스타트업', trait: '성장, 시작, 기획력, 어짊(仁), 곧게 뻗어 나가는 추진력', sheng: '화(火)를 생함 — 나무가 타서 불을 피움', ke: '토(土)를 극함 — 뿌리가 흙을 뚫고 자람', keby: '금(金)에게 극을 당함 — 도끼가 나무를 다듬음', tip: '산책·식물 키우기·초록색·아침형 루틴이 잘 맞습니다.' },
+  { key: 'fire', ko: '화', hanja: '火', cls: 'el-fire', color: 'var(--fire)', season: '여름 · 낮', dir: '남쪽', body: '심장·소장 · 혈압·시력', job: '방송, 마케팅, 예술, 강의, 요식·에너지', trait: '열정, 표현력, 확산, 예의(禮), 밝고 빠르게 퍼지는 에너지', sheng: '토(土)를 생함 — 불이 타고 나면 재(흙)가 됨', ke: '금(金)을 극함 — 불이 쇠를 녹여 형태를 만듦', keby: '수(水)에게 극을 당함 — 물이 불을 끔', tip: '햇볕 쬐기·따뜻한 차·감정 표현·밝은 조명이 도움이 됩니다.' },
+  { key: 'earth', ko: '토', hanja: '土', cls: 'el-earth', color: 'var(--earth)', season: '환절기 · 중재', dir: '중앙', body: '위장·비장 · 소화기·피부', job: '부동산, 건설·토목, 중개, 관리, 컨설팅', trait: '포용, 신뢰(信), 안정, 중재, 모든 변화를 이어 주는 토대', sheng: '금(金)을 생함 — 흙 속에서 광물과 바위가 자람', ke: '수(水)를 극함 — 흙이 둑이 되어 물을 가둠', keby: '목(木)에게 극을 당함 — 나무 뿌리가 흙을 가름', tip: '규칙적인 식사·등산·황토/베이지톤·중심을 잡는 습관이 좋습니다.' },
+  { key: 'metal', ko: '금', hanja: '金', cls: 'el-metal', color: 'var(--metal)', season: '가을 · 저녁', dir: '서쪽', body: '폐·대장 · 호흡기·뼈·치아', job: '금융, 법조, 기계·엔지니어링, 군·경·감사', trait: '결단력, 의리(義), 원칙, 맺고 끊음, 열매를 거두는 힘', sheng: '수(水)를 생함 — 차가운 바위·쇠에 물방울이 맺힘', ke: '목(木)을 극함 — 쇠가 나무를 다듬어 쓰임새를 만듦', keby: '화(火)에게 극을 당함 — 불이 쇠를 제련함', tip: '정리정돈·근력운동·화이트/메탈톤·명확한 기준 세우기가 좋습니다.' },
+  { key: 'water', ko: '수', hanja: '水', cls: 'el-water', color: 'var(--water)', season: '겨울 · 밤', dir: '북쪽', body: '신장·방광 · 귀·생식기·혈액', job: '연구, 무역, 물류, 상담, 철학·데이터', trait: '지혜(智), 유연함, 집중력, 저장, 아래로 스며들며 흐르는 힘', sheng: '목(木)을 생함 — 물이 나무에 양분을 줌', ke: '화(火)를 극함 — 물이 뜨거운 불길을 식힘', keby: '토(土)에게 극을 당함 — 흙이 물길을 정해 줌', tip: '충분한 수면·물 마시기·명상·블루/블랙톤·독서 사색이 좋습니다.' }
+];
+
+const STEMS = [
+  { ko: '갑', hanja: '甲', el: 0, yy: '양', metaphor: '우뚝 선 큰 나무(거목)', desc: '리더십, 자존심, 꺾이지 않는 추진력과 시작의 기운이 강합니다.', work: '남 밑에 있기보다 주도권을 쥐고 큰 그림을 그릴 때 빛납니다. 굽히기 어려워 융통성은 챙기면 좋아요.' },
+  { ko: '을', hanja: '乙', el: 0, yy: '음', metaphor: '유연하게 뻗는 덩굴·꽃', desc: '적응력과 생활력이 뛰어나고 부드럽게 목표를 이뤄 냅니다.', work: '어떤 환경에서도 살아남는 끈기와 사교성이 강점입니다. 눈치를 살피다 결정을 미루는 점만 주의하면 좋아요.' },
+  { ko: '병', hanja: '丙', el: 1, yy: '양', metaphor: '하늘에 뜬 밝은 태양', desc: '화끈하고 뒤끝이 없으며, 주변을 비추는 카리스마와 표현력이 있습니다.', work: '분위기를 주도하고 아이디어를 펼치는 데 능합니다. 감정이 바로 얼굴에 드러나는 편이라 한 템포 쉬면 좋아요.' },
+  { ko: '정', hanja: '丁', el: 1, yy: '음', metaphor: '은은한 촛불·별빛', desc: '섬세하고 집중력이 깊으며, 한 분야를 파고드는 따뜻한 열정이 있습니다.', work: '조용히 챙겨 주는 배려와 전문 분야 몰입력이 큽니다. 속으로 고민을 오래 삭이는 경향만 풀면 좋아요.' },
+  { ko: '무', hanja: '戊', el: 2, yy: '양', metaphor: '넓고 묵직한 큰 산', desc: '신뢰감이 크고 듬직하며, 흔들리지 않는 포용력과 중재력이 돋보입니다.', work: '사람들이 자연스레 의지하는 묵직한 중심 역할을 합니다. 변화를 낯설어할 수 있어 새로운 시도도 열어 두면 좋아요.' },
+  { ko: '기', hanja: '己', el: 2, yy: '음', metaphor: '만물을 기르는 기름진 밭', desc: '실속 있고 꼼꼼하며, 주변 사람을 챙기고 키워 내는 힘이 있습니다.', work: '실무·관리·살림·교육처럼 꾸준히 길러 내는 일에 강합니다. 걱정이 많아질 때는 큰 틀만 보고 넘기면 좋아요.' },
+  { ko: '경', hanja: '庚', el: 3, yy: '양', metaphor: '다듬어지지 않은 원석·무쇠', desc: '의리가 있고 결단이 빠르며, 옳고 그름을 분명히 가르는 강단형입니다.', work: '어려운 결정을 내리고 질서를 세우는 힘이 탁월합니다. 말투가 직설적일 수 있어 부드러운 표현을 곁들이면 좋아요.' },
+  { ko: '신', hanja: '辛', el: 3, yy: '음', metaphor: '정교하게 세공된 보석·칼날', desc: '예리한 분석력과 깔끔한 일처리, 자부심과 미적 감각이 뛰어납니다.', work: '디테일·품질·평가·자문처럼 정밀한 일에서 두각을 나타냅니다. 스스로에 대한 기준이 너무 엄격해지지 않게 챙겨요.' },
+  { ko: '임', hanja: '壬', el: 4, yy: '양', metaphor: '도도히 흐르는 큰 바다·강물', desc: '스케일이 크고 지혜로우며, 변화를 두려워하지 않고 포용합니다.', work: '큰 판을 읽고 다양한 사람·정보를 엮는 능력이 뛰어납니다. 생각이 너무 넓게 퍼질 때는 마감과 우선순위를 정하면 좋아요.' },
+  { ko: '계', hanja: '癸', el: 4, yy: '음', metaphor: '촉촉이 내리는 단비·샘물', desc: '감수성과 눈치가 빠르고, 맑은 직관과 깊은 사색의 힘을 지녔습니다.', work: '기획·연구·상담·전문 지식처럼 맑고 깊은 사고가 필요한 일에 강합니다. 생각에 잠기기보다 작은 실행을 바로 붙여 보세요.' }
+];
+
+const BRANCHES = [
+  { ko: '자', hanja: '子', el: 4, yy: '양', animal: '쥐', time: '23:30~01:29', season: '한겨울 (음력 11월)', jijanggan: '임(壬) · 계(癸)', desc: '어둠 속에서 새 생명의 씨앗을 품은 순수한 수(水)의 기운입니다.' },
+  { ko: '축', hanja: '丑', el: 2, yy: '음', animal: '소', time: '01:30~03:29', season: '늦겨울 (음력 12월)', jijanggan: '계(癸) · 신(辛) · 기(己)', desc: '얼어붙은 땅 아래에서 봄을 준비하는 끈기 있고 성실한 토(土)입니다.' },
+  { ko: '인', hanja: '寅', el: 0, yy: '양', animal: '호랑이', time: '03:30~05:29', season: '초봄 (음력 1월)', jijanggan: '무(戊) · 병(丙) · 갑(甲)', desc: '새해와 봄을 여는 진취적이고 용감한 시작의 목(木) 기운입니다.' },
+  { ko: '묘', hanja: '卯', el: 0, yy: '음', animal: '토끼', time: '05:30~07:29', season: '봄 (음력 2월)', jijanggan: '갑(甲) · 을(乙)', desc: '새싹이 돋고 꽃이 피어나는 섬세하고 감각적인 목(木) 기운입니다.' },
+  { ko: '진', hanja: '辰', el: 2, yy: '양', animal: '용', time: '07:30~09:29', season: '늦봄 (음력 3월)', jijanggan: '을(乙) · 계(癸) · 무(戊)', desc: '봄의 기운을 머금은 습한 흙으로, 이상과 변화를 품은 토(土)입니다.' },
+  { ko: '사', hanja: '巳', el: 1, yy: '음', animal: '뱀', time: '09:30~11:29', season: '초여름 (음력 4월)', jijanggan: '무(戊) · 경(庚) · 병(丙)', desc: '만물이 활발히 움직이기 시작하는 영민하고 실리적인 화(火)입니다.' },
+  { ko: '오', hanja: '午', el: 1, yy: '양', animal: '말', time: '11:30~13:29', season: '한여름 (음력 5월)', jijanggan: '병(丙) · 기(己) · 정(丁)', desc: '태양이 가장 높이 뜬 정오처럼 밝고 역동적인 화(火)의 절정입니다.' },
+  { ko: '미', hanja: '未', el: 2, yy: '음', animal: '양', time: '13:30~15:29', season: '늦여름 (음력 6월)', jijanggan: '정(丁) · 을(乙) · 기(己)', desc: '뜨거운 열기를 갈무리해 가을 열매로 넘겨주는 온화한 토(土)입니다.' },
+  { ko: '신', hanja: '申', el: 3, yy: '양', animal: '원숭이', time: '15:30~17:29', season: '초가을 (음력 7월)', jijanggan: '무(戊) · 임(壬) · 경(庚)', desc: '재주가 많고 움직임이 빠르며 결실을 향해 달려가는 금(金) 기운입니다.' },
+  { ko: '유', hanja: '酉', el: 3, yy: '음', animal: '닭', time: '17:30~19:29', season: '가을 (음력 8월)', jijanggan: '경(庚) · 신(辛)', desc: '열매를 단단히 여물게 하는 완벽주의·정밀함의 금(金) 기운입니다.' },
+  { ko: '술', hanja: '戌', el: 2, yy: '양', animal: '개', time: '19:30~21:29', season: '늦가을 (음력 9월)', jijanggan: '신(辛) · 정(丁) · 무(戊)', desc: '가을을 닫고 겨울로 넘어가는 문지기 역할의 단단한 토(土)입니다.' },
+  { ko: '해', hanja: '亥', el: 4, yy: '음', animal: '돼지', time: '21:30~23:29', season: '초겨울 (음력 10월)', jijanggan: '무(戊) · 갑(甲) · 임(壬)', desc: '겉은 고요하지만 내면에 지혜와 풍요의 물길을 품은 수(水)입니다.' }
+];
+
+const TEN_GODS = [
+  { name: '비견(比肩)', group: '비겁', brief: '나와 같은 편 · 비유: 든든한 친구, 마이웨이', more: '주관이 뚜렷하고 독립심이 강합니다. 내 힘으로 해내려는 자수성가형이 많아요.\n• 많을 때: 고집이 세지고 재물 분산 주의\n• 없을 때: 남의 의견에 휩쓸리지 않게 내 중심 잡기' },
+  { name: '겁재(劫財)', group: '비겁', brief: '경쟁자이자 동업자 · 비유: 승부사, 넓은 인맥', more: '추진력과 사교성, 승부 근성이 뛰어납니다. 사람 속에서 존재감이 큽니다.\n• 많을 때: 충동 지출·보증·투자 경쟁 주의\n• 적당할 때: 위기를 기회로 바꾸는 강한 실행력' },
+  { name: '식신(食神)', group: '식상', brief: '내가 키우는 재능 · 비유: 장인, 맛집, 꾸준한 연구', more: '낙천적이고 한 우물을 깊게 파는 기질입니다. 의식주 복과 안정적인 생산력을 뜻합니다.\n• 많을 때: 실행보다 구상·여유가 길어질 수 있음\n• 없을 때: 내 생각이나 결과물을 밖으로 꺼내 표현하는 연습' },
+  { name: '상관(傷官)', group: '식상', brief: '틀을 깨는 표현 · 비유: 아나운서, 혁신가, 돌직구', more: '두뇌 회전이 빠르고 말솜씨·기획 감각이 탁월합니다. 새로운 방식을 좋아합니다.\n• 많을 때: 직설적 화법으로 윗사람·규칙과 마찰 주의\n• 적당할 때: 남들이 못 하는 창의적 문제 해결' },
+  { name: '편재(偏財)', group: '재성', brief: '움직이는 큰 재물 · 비유: 사업가, 투자, 공간감각', more: '통이 크고 기회를 잡는 감각이 좋습니다. 확장성 있는 일이나 투자·유통과 인연이 깊습니다.\n• 많을 때: 벌리는 일이 많아 마무리가 약해질 수 있음\n• 없을 때: 현실적 수익·숫자 감각을 의식적으로 챙기기' },
+  { name: '정재(正財)', group: '재성', brief: '땀 흘려 모으는 재물 · 비유: 월급, 적금, 가계부', more: '안정적이고 계산이 정확하며 성실하게 자산을 쌓아 갑니다. 현실 감각과 책임감이 뛰어납니다.\n• 많을 때: 지나치게 따지다 큰 기회를 놓칠 수 있음\n• 적당할 때: 가장 믿음직한 생활력과 재무 관리 능력' },
+  { name: '편관(偏官)', group: '관성', brief: '어려운 과제·권위 · 비유: 특수부대, 해결사, 강한 책임', more: '강한 압박을 이겨 내는 해결사 기질입니다. 공직·전문직·위기관리 분야에서 권위를 얻습니다.\n• 많을 때: 스스로를 너무 몰아세워 스트레스·피로 누적\n• 적당할 때: 남이 못 맡는 중책을 해내는 카리스마' },
+  { name: '정관(正官)', group: '관성', brief: '바른 질서와 명예 · 비유: 모범생, 공무원, 신용', more: '바르고 규칙을 지키며 주변의 신뢰를 얻습니다. 조직 생활, 승진, 자격증·공적 명예와 맞습니다.\n• 많을 때: 체면·눈치 때문에 하고 싶은 말을 참는 편\n• 적당할 때: 안정된 직장·사회적 평판의 기둥' },
+  { name: '편인(偏印)', group: '인성', brief: '독창적 직관 · 비유: 발명가, 특수기술, 철학', more: '남들이 못 보는 틈새를 짚어 내는 직관과 비범한 탐구력이 있습니다. 전문 기술·기획에 강합니다.\n• 많을 때: 생각이 너무 많아 실행이 늦고 외로움을 타기 쉬움\n• 적당할 때: 남다른 통찰과 한 분야 전문가 포지션' },
+  { name: '정인(正印)', group: '인성', brief: '따뜻한 배움과 보호 · 비유: 어머니, 자격증, 합격운', more: '배움을 좋아하고 마음이 따뜻하며 윗사람의 도움을 잘 받습니다. 시험·자격·문서·계약 운의 바탕입니다.\n• 많을 때: 결정을 미루고 의존적이 될 수 있음\n• 적당할 때: 평생 공부하고 인정받는 인덕의 바탕' }
+];
+
+const BASICS_LESSONS = [
+  { id: 'b1', title: '1. 사주(四柱)는 4개의 기둥', txt: '태어난 년주(조상·초년), 월주(부모·직업환경), 일주(나·배우자), 시주(자녀·말년)로 봅니다.' },
+  { id: 'b2', title: '2. 팔자(八字)는 8개의 글자', txt: '기둥마다 위에는 하늘 글자(천간), 아래에는 땅 글자(지지)가 놓여 총 8글자가 됩니다.' },
+  { id: 'b3', title: '3. 주인공은 "일간(日干)"', txt: '일주의 윗글자인 일간이 곧 나 자신입니다. 나머지 7글자는 나와의 관계(십성)로 해석합니다.' },
+  { id: 'b4', title: '4. 음양(陰陽)은 낮과 밤의 리듬', txt: '양(+)은 발산·외향·시작, 음(-)은 수렴·내향·완성을 뜻합니다. 어느 한쪽이 우월하지 않습니다.' },
+  { id: 'b5', title: '5. 만세력은 사주 지도', txt: '양력 생일을 60갑자 달력(절기 기준)으로 바꾼 표가 만세력입니다. 4번 탭에서 바로 해볼 수 있어요.' }
+];
+
+const GLOSSARY = [
+  { term: '사주팔자(四柱八字)', desc: '태어난 년·월·일·시 4기둥에 각각 2글자씩 총 8글자로 이루어진 명식표입니다.' },
+  { term: '일간(日干)', desc: '일주(태어난 날)의 윗글자. 사주의 주인공인 "나 자신"을 뜻합니다.' },
+  { term: '월지(月支)', desc: '월주(태어난 달)의 아랫글자. 내가 태어난 계절과 가장 큰 사회 환경을 뜻합니다.' },
+  { term: '지장간(地藏干)', desc: '땅의 글자(지지) 속에 숨어 있는 하늘 글자(천간)들. 겉으로 안 보이는 속마음과 잠재력을 보여 줍니다.' },
+  { term: '육십갑자(六十甲子)', desc: '천간 10자와 지지 12자를 짝지어 만든 60가지 조합. 갑자로 시작해 60년(회갑)마다 한 바퀴 돕니다.' },
+  { term: '절기(節氣)', desc: '명리학의 달력 기준. 해는 입춘(2월 4일경)에 바뀌고, 달도 양력 1일이 아니라 매월 4~8일경 절기에 바뀝니다.' },
+  { term: '십성(十星)', desc: '일간(나)을 기준으로 나머지 글자가 어떤 역할(동료, 재능, 재물, 직장, 학문)을 하는지 10가지로 나눈 이름입니다.' },
+  { term: '신강 · 신약', desc: '사주에서 나를 돕는 기운(비겁·인성)이 많으면 신강, 내가 힘을 써야 하는 기운(식상·재성·관성)이 많으면 신약입니다.' },
+  { term: '용신(用神)', desc: '사주의 너무 쏠린 기운을 조절해 균형을 맞춰 주는 가장 필요한 오행(처방약)입니다.' },
+  { term: '대운(大運) · 세운(歲運)', desc: '대운은 10년마다 바뀌는 큰 환경의 흐름, 세운은 매년(예: 2026년 병오년) 찾아오는 한 해의 운입니다.' }
+];
+
+const QUIZ_DATA = [
+  { q: '사주팔자에서 "나 자신"을 뜻하는 가장 중요한 글자는?', opts: ['년간 (태어난 해 윗글자)', '월지 (태어난 달 아랫글자)', '일간 (태어난 날 윗글자)', '시지 (태어난 시 아랫글자)'], ans: 2, exp: '일주(태어난 날)의 천간인 "일간"이 사주의 주인공인 나 자신입니다.' },
+  { q: '오행의 상생(서로 돕는 흐름) 순서로 올바른 것은?', opts: ['목 → 화 → 토 → 금 → 수', '목 → 토 → 화 → 수 → 금', '금 → 화 → 목 → 수 → 토', '수 → 토 → 금 → 화 → 목'], ans: 0, exp: '나무(목)가 불(화)을 피우고, 재(토)가 되어 쇠(금)를 품고, 물(수)을 맺어 나무를 키웁니다.' },
+  { q: '물(수)이 불(화)을 끄는 것처럼 서로 제어하는 관계는?', opts: ['상생(相生)', '상극(相克)', '삼합(三合)', '방합(方合)'], ans: 1, exp: '서로 견제하고 다듬어 균형을 맞추는 관계를 상극이라고 합니다.' },
+  { q: '다음 중 "봄의 기운"과 "성장과 시작"을 뜻하는 오행은?', opts: ['목(木)', '화(火)', '금(金)', '수(水)'], ans: 0, exp: '목(木)은 봄, 동쪽, 시작과 성장의 에너지를 상징합니다.' },
+  { q: '천간 "병(丙)"을 자연에 비유하면 무엇일까요?', opts: ['촉촉한 단비', '우뚝 선 큰 나무', '하늘의 밝은 태양', '세공된 보석'], ans: 2, exp: '병화(丙火)는 양의 불로, 하늘에 떠서 세상을 비추는 태양에 비유합니다.' },
+  { q: '사주에서 한 해의 기준(년주 바뀜)이 되는 절기는?', opts: ['1월 1일 신정', '음력 설날', '동지 (12월 22일경)', '입춘 (2월 4일경)'], ans: 3, exp: '명리학에서는 계절의 시작인 입춘(立春)을 기준으로 해(년주)가 바뀝니다.' },
+  { q: '나(일간)를 낳아 주고 도와주는 기운으로, 학문·자격증·문서운을 뜻하는 십성은?', opts: ['식상', '재성', '관성', '인성'], ans: 3, exp: '인성(정인·편인)은 나를 생해 주는 기운으로 공부, 자격, 문서, 어머니를 상징합니다.' },
+  { q: '내가 힘을 쏟아 결과물을 만들고 표현·말솜씨를 뜻하는 십성은?', opts: ['비겁', '식상', '관성', '인성'], ans: 1, exp: '식상(식신·상관)은 내가 생하는 기운으로 표현력, 재능, 활동성을 뜻합니다.' },
+  { q: '나를 극하면서도 사회적인 직장·명예·규율을 뜻하는 십성은?', opts: ['관성', '재성', '비겁', '식상'], ans: 0, exp: '관성(정관·편관)은 나를 다듬어 사회적 그릇을 만들어 주는 직장·명예·원칙의 기운입니다.' },
+  { q: '지지(아랫글자) 속에 숨어 있는 천간 기운을 무엇이라 부르나요?', opts: ['용신', '지장간', '대운', '공망'], ans: 1, exp: '지장간(地藏干)은 땅(지지) 속에 감춰진 하늘의 기운으로 속마음과 잠재력을 보여 줍니다.' },
+  { q: '지지 "자(子)"와 정면으로 마주 보며 부딪치는(충) 글자는?', opts: ['축(丑)', '묘(卯)', '오(午)', '신(申)'], ans: 2, exp: '한겨울(자, 북)과 한여름(오, 남)이 마주 보는 자오충(子午沖)입니다.' },
+  { q: '10년마다 바뀌는 큰 환경의 운을 무엇이라 하나요?', opts: ['일주', '대운', '월령', '천간합'], ans: 1, exp: '10년 주기로 바뀌는 큰 흐름은 대운, 매년 바뀌는 한 해의 운은 세운이라고 합니다.' }
+];
+
+// State
+const totalLessons = BASICS_LESSONS.length + STEMS.length + BRANCHES.length;
+function getBool(k) { return localStorage.getItem(k) === '1'; }
+function setBool(k, v) {
+  if (v) localStorage.setItem(k, '1');
+  else localStorage.removeItem(k);
+  updateProgress();
+}
+function updateProgress() {
+  let done = 0;
+  BASICS_LESSONS.forEach(x => { if (getBool('saju_b_' + x.id)) done++; });
+  STEMS.forEach((_, i) => { if (getBool('saju_s_' + i)) done++; });
+  BRANCHES.forEach((_, i) => { if (getBool('saju_br_' + i)) done++; });
+  const pct = Math.round((done / totalLessons) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${done} / ${totalLessons} 완료`;
+}
+
+// Tabs
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = btn.dataset.tab;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('tab-' + t).classList.remove('hidden');
+});
+
+// Reading steps
+function renderReadingSteps() {
+  const box = document.getElementById('readingSteps');
+  box.innerHTML = READING_STEPS.map((s, idx) => `
+    <div class="step-row ${idx === 0 ? 'open' : ''}">
+      <div class="step-top">
+        <span class="step-title">${s.step}</span>
+        <span class="step-badge">${s.badge}</span>
+      </div>
+      <div class="step-sub">${s.sub}</div>
+      <div class="step-more">${s.more}</div>
+    </div>
+  `).join('');
+  box.querySelectorAll('.step-row').forEach(r => {
+    r.addEventListener('click', () => r.classList.toggle('open'));
+  });
+}
+
+// Tab 1: Basics Lessons
+function renderBasics() {
+  const box = document.getElementById('basicsLessons');
+  box.innerHTML = BASICS_LESSONS.map(l => {
+    const done = getBool('saju_b_' + l.id);
+    return `<div class="lesson-item" data-id="${l.id}">
+      <div class="chk ${done ? 'done' : ''}">${done ? '✓' : ''}</div>
+      <div class="lesson-body">
+        <div class="lesson-head">${l.title}</div>
+        <div class="lesson-txt">${l.txt}</div>
+      </div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.lesson-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.id;
+      setBool('saju_b_' + id, !getBool('saju_b_' + id));
+      renderBasics();
+    });
+  });
+}
+
+// Tab 1: Oheng
+let activeOheng = 0;
+function renderOheng() {
+  const grid = document.getElementById('ohengGrid');
+  grid.innerHTML = OHENG.map((o, i) => `
+    <button class="oheng-btn ${i === activeOheng ? 'active' : ''}" data-idx="${i}">
+      <span class="oheng-hanja">${o.hanja}</span>
+      <span class="oheng-ko">${o.ko}</span>
+    </button>
+  `).join('');
+  grid.querySelectorAll('.oheng-btn').forEach(b => {
+    b.addEventListener('click', () => { activeOheng = Number(b.dataset.idx); renderOheng(); });
+  });
+  const o = OHENG[activeOheng];
+  document.getElementById('ohengDetail').innerHTML = `
+    <h4><span class="el-tag ${o.cls}">${o.ko}(${o.hanja})</span> ${o.season} · ${o.dir}</h4>
+    <p><strong>성격·기질:</strong> ${o.trait}</p>
+    <p><strong>잘 맞는 분야·신체:</strong> ${o.job} (${o.body})</p>
+    <p><strong>상생(돕는 흐름):</strong> ${o.sheng}</p>
+    <p><strong>상극(다스림):</strong> ${o.ke} / ${o.keby}</p>
+    <p><strong>생활 속 보완 팁:</strong> ${o.tip}</p>
+  `;
+}
+document.querySelectorAll('.oheng-node').forEach(n => {
+  n.addEventListener('click', () => {
+    activeOheng = Number(n.dataset.idx);
+    renderOheng();
+  });
+});
+
+// Tab 2: Stems & Branches
+let activeStem = 0;
+function renderStems() {
+  const grid = document.getElementById('stemGrid');
+  grid.innerHTML = STEMS.map((s, i) => {
+    const o = OHENG[s.el];
+    const done = getBool('saju_s_' + i);
+    return `<button class="char-tile ${i === activeStem ? 'active' : ''}" data-idx="${i}">
+      ${done ? '<span class="dot-done"></span>' : ''}
+      <span class="hanja">${s.hanja}</span>
+      <span class="ko">${s.ko} (${o.ko})</span>
+      <span class="sub">${s.yy}</span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.char-tile').forEach(b => {
+    b.addEventListener('click', () => { activeStem = Number(b.dataset.idx); renderStems(); });
+  });
+  const s = STEMS[activeStem];
+  const o = OHENG[s.el];
+  const done = getBool('saju_s_' + activeStem);
+  document.getElementById('stemDetail').innerHTML = `
+    <h4><span class="el-tag ${o.cls}">${o.ko}·${s.yy}</span> ${s.ko}(${s.hanja}) — ${s.metaphor}</h4>
+    <p><strong>성격:</strong> ${s.desc}</p>
+    <p><strong>일하는 스타일·조언:</strong> ${s.work}</p>
+    <button class="btn-secondary" style="margin-top:6px; min-height:44px;" id="toggleStemDone">${done ? '암기 완료 해제' : '이 글자 암기 완료'}</button>
+  `;
+  document.getElementById('toggleStemDone').addEventListener('click', () => {
+    setBool('saju_s_' + activeStem, !done);
+    renderStems();
+  });
+}
+
+let activeBranch = 0;
+function renderBranches() {
+  const grid = document.getElementById('branchGrid');
+  grid.innerHTML = BRANCHES.map((b, i) => {
+    const o = OHENG[b.el];
+    const done = getBool('saju_br_' + i);
+    return `<button class="char-tile ${i === activeBranch ? 'active' : ''}" data-idx="${i}">
+      ${done ? '<span class="dot-done"></span>' : ''}
+      <span class="hanja">${b.hanja}</span>
+      <span class="ko">${b.ko} (${b.animal})</span>
+      <span class="sub">${o.ko} · ${b.yy}</span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.char-tile').forEach(btn => {
+    btn.addEventListener('click', () => { activeBranch = Number(btn.dataset.idx); renderBranches(); });
+  });
+  const b = BRANCHES[activeBranch];
+  const o = OHENG[b.el];
+  const done = getBool('saju_br_' + activeBranch);
+  document.getElementById('branchDetail').innerHTML = `
+    <h4><span class="el-tag ${o.cls}">${o.ko}·${b.yy}</span> ${b.ko}(${b.hanja}) — ${b.animal}띠 · ${b.season}</h4>
+    <p><strong>시간·설명:</strong> ${b.time} · ${b.desc}</p>
+    <p><strong>지장간(땅속에 숨은 기운):</strong> ${b.jijanggan}</p>
+    <button class="btn-secondary" style="margin-top:6px; min-height:44px;" id="toggleBranchDone">${done ? '암기 완료 해제' : '이 글자 암기 완료'}</button>
+  `;
+  document.getElementById('toggleBranchDone').addEventListener('click', () => {
+    setBool('saju_br_' + activeBranch, !done);
+    renderBranches();
+  });
+}
+
+// Tab 3: Ten Gods
+let godFilter = 'all';
+function renderGods() {
+  const list = document.getElementById('godList');
+  const items = godFilter === 'all' ? TEN_GODS : TEN_GODS.filter(g => g.group === godFilter);
+  list.innerHTML = items.map(g => `
+    <div class="god-row">
+      <div class="god-top">
+        <span class="god-name">${g.name}</span>
+        <span class="god-group">${g.group}</span>
+      </div>
+      <div class="god-brief">${g.brief}</div>
+      <div class="god-more">${g.more.replace(/\n/g, '<br>')}</div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.god-row').forEach(row => {
+    row.addEventListener('click', () => row.classList.toggle('open'));
+  });
+}
+document.getElementById('godFilters').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('#godFilters .chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  godFilter = chip.dataset.group;
+  renderGods();
+});
+
+// Tab 4: Manseryeok Calculator
+const JEOLGI = [
+  { m: 1, d: 6, branch: 1 },
+  { m: 2, d: 4, branch: 2 },
+  { m: 3, d: 6, branch: 3 },
+  { m: 4, d: 5, branch: 4 },
+  { m: 5, d: 6, branch: 5 },
+  { m: 6, d: 6, branch: 6 },
+  { m: 7, d: 7, branch: 7 },
+  { m: 8, d: 8, branch: 8 },
+  { m: 9, d: 8, branch: 9 },
+  { m: 10, d: 8, branch: 10 },
+  { m: 11, d: 7, branch: 11 },
+  { m: 12, d: 7, branch: 0 }
+];
+
+function getTenGod(dayStemIdx, targetEl, targetYy) {
+  const me = STEMS[dayStemIdx];
+  const sameYy = (me.yy === targetYy);
+  const diff = (targetEl - me.el + 5) % 5;
+  if (diff === 0) return sameYy ? '비견' : '겁재';
+  if (diff === 1) return sameYy ? '식신' : '상관';
+  if (diff === 2) return sameYy ? '편재' : '정재';
+  if (diff === 3) return sameYy ? '편관' : '정관';
+  return sameYy ? '편인' : '정인';
+}
+
+function getTenGroup(ten) {
+  if (ten === '비견' || ten === '겁재') return '비겁';
+  if (ten === '식신' || ten === '상관') return '식상';
+  if (ten === '편재' || ten === '정재') return '재성';
+  if (ten === '편관' || ten === '정관') return '관성';
+  if (ten === '편인' || ten === '정인') return '인성';
+  return '';
+}
+
+function calcSaju(dateStr, hourIdx) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const sajuYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  const yIdx = ((sajuYear - 4) % 60 + 60) % 60;
+  const yStem = yIdx % 10;
+  const yBranch = yIdx % 12;
+
+  let mBranch = 0;
+  if (m === 1 && d < 6) {
+    mBranch = 0;
+  } else {
+    for (let i = JEOLGI.length - 1; i >= 0; i--) {
+      if (m > JEOLGI[i].m || (m === JEOLGI[i].m && d >= JEOLGI[i].d)) {
+        mBranch = JEOLGI[i].branch;
+        break;
+      }
+    }
+  }
+  const inMonthStem = ((yStem % 5) * 2 + 2) % 10;
+  const offsetFromIn = (mBranch - 2 + 12) % 12;
+  const mStem = (inMonthStem + offsetFromIn) % 10;
+
+  const t0 = Date.UTC(2000, 0, 1);
+  const t1 = Date.UTC(y, m - 1, d);
+  const days = Math.round((t1 - t0) / 86400000);
+  const dIdx = ((54 + days) % 60 + 60) % 60;
+  const dStem = dIdx % 10;
+  const dBranch = dIdx % 12;
+
+  let hStem = null, hBranch = null;
+  if (hourIdx >= 0) {
+    hBranch = hourIdx;
+    hStem = (((dStem % 5) * 2) + hBranch) % 10;
+  }
+
+  return [
+    { role: '시주', sub: '자녀·말년', stem: hStem, branch: hBranch },
+    { role: '일주', sub: '나·배우자', stem: dStem, branch: dBranch, isMe: true },
+    { role: '월주', sub: '부모·직업', stem: mStem, branch: mBranch },
+    { role: '년주', sub: '조상·초년', stem: yStem, branch: yBranch }
+  ];
+}
+
+function renderManseryeok() {
+  const dateInput = document.getElementById('birthDate');
+  const timeInput = document.getElementById('birthTime');
+  const dateStr = dateInput.value || '1969-10-25';
+  const hourIdx = Number(timeInput.value);
+
+  const pillars = calcSaju(dateStr, hourIdx);
+  const dayStemIdx = pillars[1].stem;
+  const counts = [0, 0, 0, 0, 0];
+  let myTeam = 0; // 비겁 + 인성 (나를 돕는 힘)
+  let otherTeam = 0; // 식상 + 재성 + 관성
+  const tenCounts = { '비겁': 0, '식상': 0, '재성': 0, '관성': 0, '인성': 0 };
+
+  const grid = document.getElementById('pillarGrid');
+  grid.innerHTML = pillars.map(p => {
+    if (p.stem === null) {
+      return `<div class="pillar-col">
+        <div class="pillar-lbl">${p.role}</div>
+        <div class="pillar-sub">${p.sub}</div>
+        <div class="pillar-cell" style="background:var(--card); color:var(--faint); cursor:default;">
+          <div class="pillar-hanja">-</div>
+          <div class="pillar-ko">미상</div>
+        </div>
+        <div class="pillar-cell" style="background:var(--card); color:var(--faint); cursor:default;">
+          <div class="pillar-hanja">-</div>
+          <div class="pillar-ko">미상</div>
+        </div>
+      </div>`;
+    }
+    const s = STEMS[p.stem];
+    const b = BRANCHES[p.branch];
+    const so = OHENG[s.el];
+    const bo = OHENG[b.el];
+    counts[s.el]++;
+    counts[b.el]++;
+    const sTen = p.isMe ? '일간(나)' : getTenGod(dayStemIdx, s.el, s.yy);
+    const bTen = getTenGod(dayStemIdx, b.el, b.yy);
+
+    if (!p.isMe) {
+      const g1 = getTenGroup(sTen);
+      tenCounts[g1]++;
+      if (g1 === '비겁' || g1 === '인성') myTeam++; else otherTeam++;
+    }
+    const g2 = getTenGroup(bTen);
+    tenCounts[g2]++;
+    if (g2 === '비겁' || g2 === '인성') myTeam++; else otherTeam++;
+
+    return `<div class="pillar-col">
+      <div class="pillar-lbl">${p.role}</div>
+      <div class="pillar-sub">${p.sub}</div>
+      <div class="pillar-cell ${so.cls}" data-kind="stem" data-idx="${p.stem}" data-ten="${sTen}">
+        <div class="pillar-ten">${sTen}</div>
+        <div class="pillar-hanja">${s.hanja}</div>
+        <div class="pillar-ko">${s.ko}(${so.ko})</div>
+      </div>
+      <div class="pillar-cell ${bo.cls}" data-kind="branch" data-idx="${p.branch}" data-ten="${bTen}">
+        <div class="pillar-ten">${bTen}</div>
+        <div class="pillar-hanja">${b.hanja}</div>
+        <div class="pillar-ko">${b.ko}(${bo.ko})</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.pillar-cell[data-kind]').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const kind = cell.dataset.kind;
+      const i = Number(cell.dataset.idx);
+      const ten = cell.dataset.ten;
+      const box = document.getElementById('pillarTapInfo');
+      box.classList.remove('hidden');
+      if (kind === 'stem') {
+        const s = STEMS[i];
+        box.innerHTML = `<h4>${s.ko}(${s.hanja}) · ${ten} — ${s.metaphor}</h4><p>${s.desc}</p><p>${s.work}</p>`;
+      } else {
+        const b = BRANCHES[i];
+        box.innerHTML = `<h4>${b.ko}(${b.hanja}) · ${ten} — ${b.animal}띠(${b.season})</h4><p>${b.desc}</p><p><strong>지장간(숨은 기운):</strong> ${b.jijanggan}</p>`;
+      }
+    });
+  });
+
+  const total = counts.reduce((a, b) => a + b, 0);
+  document.getElementById('ohengBars').innerHTML = OHENG.map((o, i) => {
+    const pct = total ? Math.round((counts[i] / total) * 100) : 0;
+    return `<div class="bar-row">
+      <div class="bar-name">${o.ko}(${o.hanja})</div>
+      <div class="bar-track"><div class="bar-val" style="width:${pct}%; background:${o.color};"></div></div>
+      <div class="bar-cnt">${counts[i]}개</div>
+    </div>`;
+  }).join('');
+
+  const me = STEMS[dayStemIdx];
+  const monthB = BRANCHES[pillars[2].branch];
+  const maxEl = counts.indexOf(Math.max(...counts));
+  const zeroEls = OHENG.filter((_, i) => counts[i] === 0).map(o => `${o.ko}(${o.hanja})`);
+  const topTen = Object.entries(tenCounts).sort((a, b) => b[1] - a[1])[0];
+  const strength = myTeam > otherTeam ? '신강(내 편 기운이 많음 — 주체적·추진형)' : myTeam < otherTeam ? '신약(밖으로 쓰는 기운이 많음 — 유연·실행형)' : '중화(내 편과 밖의 기운이 균형 잡힘)';
+
+  document.getElementById('sajuSummary').innerHTML = `
+    <h4>1단계(나): "${me.ko}(${me.hanja}) · ${me.metaphor}" 일간</h4>
+    <p>${me.desc}</p>
+    <p><strong>2단계(계절):</strong> ${monthB.season}에 태어난 원국입니다. ${monthB.desc}</p>
+    <p><strong>3단계(오행 균형):</strong> <strong>${OHENG[maxEl].ko}(${OHENG[maxEl].hanja})</strong> 기운이 가장 많고(${counts[maxEl]}개)${zeroEls.length ? `, <strong>${zeroEls.join(', ')}</strong> 기운은 보이지 않아 보완이 좋습니다.` : ', 다섯 오행이 고루 들어와 있습니다.'}</p>
+    <p><strong>4단계(십성·에너지):</strong> 두드러진 영역은 <strong>${topTen[0]}</strong>(${topTen[1]}개)이며, 전체 힘의 방향은 <strong>${strength}</strong> 쪽입니다.</p>
+  `;
+}
+
+const birthDateEl = document.getElementById('birthDate');
+const birthTimeEl = document.getElementById('birthTime');
+birthDateEl.value = localStorage.getItem('saju_birth_date') || '1969-10-25';
+birthTimeEl.value = localStorage.getItem('saju_birth_time') || '-1';
+
+birthDateEl.addEventListener('change', () => {
+  localStorage.setItem('saju_birth_date', birthDateEl.value);
+  document.getElementById('pillarTapInfo').classList.add('hidden');
+  renderManseryeok();
+});
+birthTimeEl.addEventListener('change', () => {
+  localStorage.setItem('saju_birth_time', birthTimeEl.value);
+  document.getElementById('pillarTapInfo').classList.add('hidden');
+  renderManseryeok();
+});
+
+// Tab 5: Quiz
+let qIdx = 0;
+let qScore = 0;
+let qAnswered = false;
+
+function renderQuiz() {
+  const item = QUIZ_DATA[qIdx];
+  qAnswered = false;
+  document.getElementById('quizCounter').textContent = `문제 ${qIdx + 1} / ${QUIZ_DATA.length}`;
+  document.getElementById('quizScoreText').textContent = `맞힌 개수 ${qScore}`;
+  document.getElementById('quizQuestion').textContent = item.q;
+  document.getElementById('quizExplain').classList.add('hidden');
+  document.getElementById('quizNextBtn').classList.add('hidden');
+  document.getElementById('quizRestartBtn').classList.add('hidden');
+
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = item.opts.map((txt, i) => `
+    <button class="quiz-opt" data-idx="${i}">${i + 1}. ${txt}</button>
+  `).join('');
+
+  optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (qAnswered) return;
+      qAnswered = true;
+      const pick = Number(btn.dataset.idx);
+      const all = optsEl.querySelectorAll('.quiz-opt');
+      all[item.ans].classList.add('correct');
+      if (pick === item.ans) {
+        qScore++;
+        document.getElementById('quizScoreText').textContent = `맞힌 개수 ${qScore}`;
+      } else {
+        btn.classList.add('wrong');
+      }
+      const exp = document.getElementById('quizExplain');
+      exp.innerHTML = `<h4>${pick === item.ans ? '정답이에요!' : '아쉬워요'}</h4><p>${item.exp}</p>`;
+      exp.classList.remove('hidden');
+
+      if (qIdx < QUIZ_DATA.length - 1) {
+        document.getElementById('quizNextBtn').classList.remove('hidden');
+      } else {
+        localStorage.setItem('saju_quiz_best', String(Math.max(qScore, Number(localStorage.getItem('saju_quiz_best') || 0))));
+        document.getElementById('quizRestartBtn').classList.remove('hidden');
+      }
+    });
+  });
+}
+
+document.getElementById('quizNextBtn').addEventListener('click', () => { qIdx++; renderQuiz(); });
+document.getElementById('quizRestartBtn').addEventListener('click', () => { qIdx = 0; qScore = 0; renderQuiz(); });
+
+// Tab 6: Glossary
+function renderGlossary(q = '') {
+  const list = document.getElementById('glossaryList');
+  const kw = q.trim().toLowerCase();
+  const filtered = kw ? GLOSSARY.filter(g => g.term.toLowerCase().includes(kw) || g.desc.toLowerCase().includes(kw)) : GLOSSARY;
+  list.innerHTML = filtered.map(g => `
+    <div class="god-row" style="cursor:default;">
+      <div class="god-name">${g.term}</div>
+      <div class="god-brief" style="color:var(--text); margin-top:6px;">${g.desc}</div>
+    </div>
+  `).join('');
+}
+document.getElementById('glossarySearch').addEventListener('input', e => renderGlossary(e.target.value));
+
+// Init
+renderReadingSteps();
+renderBasics();
+renderOheng();
+renderStems();
+renderBranches();
+renderGods();
+renderManseryeok();
+renderQuiz();
+renderGlossary();
+updateProgress();
+
+// 현재 원국 요약을 클립보드로 복사
+const copySajuBtn = document.getElementById('copySajuBtn');
+copySajuBtn.addEventListener('click', async () => {
+  const dateStr = document.getElementById('birthDate').value || '1969-10-25';
+  const timeSel = document.getElementById('birthTime');
+  const timeText = timeSel.selectedOptions[0] ? timeSel.selectedOptions[0].textContent : '';
+  const pillarsText = document.getElementById('pillarGrid').innerText.replace(/\s+/g, ' ').trim();
+  const ohengText = document.getElementById('ohengBars').innerText.replace(/\s+/g, ' ').trim();
+  const summaryText = document.getElementById('sajuSummary').innerText.trim();
+  const text = `[사주명리학 첫걸음 — 만세력 원국]\n생년월일: ${dateStr} / 출생시간: ${timeText}\n\n원국: ${pillarsText}\n\n오행 분포: ${ohengText}\n\n${summaryText}\n\n이 사주를 초보자도 알기 쉽게 자세히 풀이해 주세요.`;
+
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+  }
+
+  copySajuBtn.textContent = ok ? '복사했어요! 원하는 곳에 붙여넣어 보세요' : '복사에 실패했어요 — 아래 요약을 길게 눌러 직접 복사해 주세요';
+  clearTimeout(copySajuBtn._t);
+  copySajuBtn._t = setTimeout(() => { copySajuBtn.textContent = '이 사주 원국 요약 복사하기'; }, 2200);
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
