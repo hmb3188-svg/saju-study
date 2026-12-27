@@ -1,3 +1,4 @@
+// v2: 본문 확장 + 캐시 갱신(재설치 시 index.html을 새로 받아 캐시에 덮어씀)
 const VERSION = 'v2';
 const CACHE = `saju-study-${VERSION}`;
 const ASSETS = [
